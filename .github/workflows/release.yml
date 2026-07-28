@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+      - run: mkdir -p build/windows
+      - run: godot --headless --path game --export-release "Windows Desktop" ../build/windows/OperazioneDegrado.exe
+      - run: cd build/windows && zip OperazioneDegrado-Windows.zip OperazioneDegrado.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/windows/OperazioneDegrado-Windows.zip
+          generate_release_notes: true

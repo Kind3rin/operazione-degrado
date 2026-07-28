@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  godot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+      - run: godot --headless --path game --editor --quit
+      - run: mkdir -p build/web build/windows
+      - run: godot --headless --path game --export-release Web ../build/web/index.html
+      - run: godot --headless --path game --export-release "Windows Desktop" ../build/windows/OperazioneDegrado.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operazione-degrado-windows
+          path: build/windows/
+
