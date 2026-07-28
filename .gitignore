@@ -1,0 +1,8 @@
+.godot/
+.import/
+build/
+dist/
+node_modules/
+.env
+*.log
+
