@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "project": "Operazione Degrado",
+  "generator": "PixelLab REST API v2",
+  "runtime_generation": false,
+  "art_direction": "docs/ART_DIRECTION.md",
+  "assets": [
+    {
+      "id": "market_style_proof",
+      "path": "res://assets/generated/market_style_proof.png",
+      "type": "background",
+      "seed": 19396,
+      "status": "approved"
+    },
+    {
+      "id": "gina_idle",
+      "path": "res://assets/generated/gina_idle",
+      "type": "animation",
+      "seed": 57131,
+      "frames": 5,
+      "status": "approved"
+    },
+    {
+      "id": "gina_run",
+      "path": "res://assets/generated/gina_run",
+      "type": "animation",
+      "seed": 57133,
+      "frames": 8,
+      "status": "approved"
+    },
+    {
+      "id": "gina_jump",
+      "path": "res://assets/generated/gina_jump",
+      "type": "animation",
+      "seed": 57134,
+      "frames": 8,
+      "job_id": "a3fed768-5113-4edd-9564-ed08e6f7bba0",
+      "cost_usd": 0.0254542548,
+      "status": "approved"
+    },
+    {
+      "id": "gina_shoot",
+      "path": "res://assets/generated/gina_shoot",
+      "type": "animation",
+      "seed": 57135,
+      "frames": 6,
+      "job_id": "bbc0d42a-ec4c-4fbd-9375-ea9dd52e28e6",
+      "cost_usd": 0.0238005122,
+      "status": "approved"
+    },
+    {
+      "id": "gina_hurt",
+      "path": "res://assets/generated/gina_hurt",
+      "type": "animation",
+      "seed": 57136,
+      "frames": 4,
+      "job_id": "67699a7c-0cf9-4245-ab99-786c745e7b8e",
+      "cost_usd": 0.0213978773,
+      "status": "approved"
+    },
+    {
+      "id": "gina_viral",
+      "path": "res://assets/generated/gina_viral",
+      "type": "animation",
+      "seed": 57138,
+      "frames": 8,
+      "job_id": "dd8b8f9c-42bd-423a-ae7f-df46cca3c6f2",
+      "cost_usd": 0.0242150269,
+      "status": "approved"
+    },
+    {
+      "id": "gina_ko",
+      "path": "res://assets/generated/gina_ko",
+      "type": "animation",
+      "seed": 57137,
+      "frames": 6,
+      "job_id": "f0f2c77d-dee4-4346-b581-313b40518f06",
+      "cost_usd": 0.0366241048,
+      "status": "approved"
+    },
+    {
+      "id": "vendor_idle",
+      "path": "res://assets/generated/enemies/vendor_idle_east.png",
+      "type": "character",
+      "seed": 62411,
+      "status": "approved"
+    },
+    {
+      "id": "vendor_walk",
+      "path": "res://assets/generated/enemies/vendor_walk",
+      "type": "animation",
+      "seed": 62421,
+      "frames": 8,
+      "job_id": "5fcc5d8d-df4a-4b2f-a4d4-4ee318af2f17",
+      "cost_usd": 0.0255625536,
+      "status": "approved"
+    },
+    {
+      "id": "vendor_attack",
+      "path": "res://assets/generated/enemies/vendor_attack",
+      "type": "animation",
+      "seed": 62422,
+      "frames": 6,
+      "job_id": "9f017c86-1749-429c-90dd-f738c7d87528",
+      "cost_usd": 0.0275015088,
+      "status": "approved"
+    },
+    {
+      "id": "vendor_ko",
+      "path": "res://assets/generated/enemies/vendor_ko",
+      "type": "animation",
+      "seed": 62427,
+      "frames": 6,
+      "job_id": "9aae1bff-27fc-47fa-aa24-8f8b20ee01fe",
+      "cost_usd": 0.0330284174,
+      "status": "approved"
+    },
+    {
+      "id": "bilancia_idle",
+      "path": "res://assets/generated/enemies/bilancia_truccata_idle_east_v2.png",
+      "type": "character",
+      "seed": 62413,
+      "status": "approved"
+    },
+    {
+      "id": "bilancia_move",
+      "path": "res://assets/generated/enemies/bilancia_move",
+      "type": "animation",
+      "seed": 62423,
+      "frames": 8,
+      "job_id": "07355c96-e65a-4ada-97cc-5221510812b0",
+      "cost_usd": 0.0298579391,
+      "status": "approved"
+    },
+    {
+      "id": "bilancia_punch",
+      "path": "res://assets/generated/enemies/bilancia_punch",
+      "type": "animation",
+      "seed": 62424,
+      "frames": 6,
+      "job_id": "0c716f1a-fe6d-4bc0-9b9a-31958dad518e",
+      "cost_usd": 0.0300369842,
+      "status": "approved"
+    },
+    {
+      "id": "bilancia_destroy",
+      "path": "res://assets/generated/enemies/bilancia_destroy",
+      "type": "animation",
+      "seed": 62428,
+      "frames": 6,
+      "job_id": "0c945415-9019-4567-8edd-8b7a6f762e8d",
+      "cost_usd": 0.0223003486,
+      "status": "approved"
+    },
+    {
+      "id": "bilancia_stamp_attempt_1",
+      "type": "animation",
+      "seed": 62433,
+      "frames": 6,
+      "job_id": "ecb8fc76-8dee-4e16-baa1-4e82bac2632f",
+      "cost_usd": 0.0298018538,
+      "status": "rejected",
+      "reason": "too similar to the brass-fist punch"
+    },
+    {
+      "id": "bilancia_stamp",
+      "path": "res://assets/generated/enemies/bilancia_stamp_v2",
+      "type": "animation",
+      "seed": 62438,
+      "frames": 6,
+      "job_id": "8736a006-fd21-4b57-8086-e9f0b952e519",
+      "cost_usd": 0.0326944506,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_idle",
+      "path": "res://assets/generated/enemies/il_grossista_idle_east.png",
+      "type": "character",
+      "seed": 62414,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_drive",
+      "path": "res://assets/generated/enemies/grossista_drive",
+      "type": "animation",
+      "seed": 62425,
+      "frames": 8,
+      "job_id": "9eb6c9a3-961c-4338-8907-b1ae6d89c581",
+      "cost_usd": 0.026260439,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_clamp",
+      "path": "res://assets/generated/enemies/grossista_clamp",
+      "type": "animation",
+      "seed": 62426,
+      "frames": 6,
+      "job_id": "11c7d1e1-4d88-4716-a423-062f5e48d2c8",
+      "cost_usd": 0.0354262677,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_scanner",
+      "path": "res://assets/generated/enemies/grossista_scanner",
+      "type": "animation",
+      "seed": 62434,
+      "frames": 6,
+      "job_id": "3c4f73cf-7f5a-43ac-a33d-da37efde5ae0",
+      "cost_usd": 0.0317162701,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_crate",
+      "path": "res://assets/generated/enemies/grossista_crate",
+      "type": "animation",
+      "seed": 62435,
+      "frames": 8,
+      "job_id": "ae537689-8f54-42a0-9176-56bc57cb1dff",
+      "cost_usd": 0.0383362381,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_phase2",
+      "path": "res://assets/generated/enemies/grossista_phase2",
+      "type": "animation",
+      "seed": 62439,
+      "frames": 8,
+      "job_id": "aee9229d-455d-40ba-97b5-cd6b8fafebc9",
+      "cost_usd": 0.0277706025,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_ko_bridge",
+      "type": "animation",
+      "seed": 62430,
+      "frames": 8,
+      "job_id": "a59dc10d-db44-4eb9-874c-9f4f3a838aac",
+      "cost_usd": 0.0290892599,
+      "status": "rejected",
+      "reason": "did not reach the required toppled final pose"
+    },
+    {
+      "id": "grossista_defeated_final",
+      "path": "res://assets/generated/enemies/il_grossista_defeated_final.png",
+      "type": "character_state",
+      "seed": 62431,
+      "cost_usd": 0.008100533,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_ko",
+      "path": "res://assets/generated/enemies/grossista_ko_final",
+      "type": "animation",
+      "seed": 62432,
+      "frames": 8,
+      "job_id": "3453b67d-7ed2-41a0-9549-081b33a715e3",
+      "cost_usd": 0.0400446979,
+      "status": "approved"
+    },
+    {
+      "id": "lemon_projectile",
+      "path": "res://assets/generated/vfx/lemon_projectile.png",
+      "type": "vfx",
+      "seed": 63001,
+      "cost_usd": 0.0076466641,
+      "status": "approved"
+    },
+    {
+      "id": "stamp_projectile",
+      "path": "res://assets/generated/vfx/stamp_projectile.png",
+      "type": "vfx",
+      "seed": 63002,
+      "cost_usd": 0.0077041947,
+      "status": "approved"
+    },
+    {
+      "id": "lemon_crate",
+      "path": "res://assets/generated/props/lemon_crate.png",
+      "type": "prop",
+      "seed": 63003,
+      "cost_usd": 0.0082506603,
+      "status": "approved"
+    },
+    {
+      "id": "market_stall",
+      "path": "res://assets/generated/props/market_stall.png",
+      "type": "prop",
+      "seed": 63010,
+      "cost_usd": 0.0115058515,
+      "status": "approved"
+    },
+    {
+      "id": "market_stall_broken_attempt_1",
+      "type": "prop_state",
+      "seed": 63011,
+      "cost_usd": 0,
+      "status": "rejected",
+      "reason": "edit endpoint unavailable after subscription expiry"
+    },
+    {
+      "id": "market_stall_broken_attempt_2",
+      "type": "prop_state",
+      "seed": 63012,
+      "cost_usd": 0.0067965265,
+      "status": "rejected",
+      "reason": "damage silhouette too close to the intact stall"
+    },
+    {
+      "id": "market_stall_broken",
+      "path": "res://assets/generated/props/market_stall_broken.png",
+      "type": "prop_state",
+      "seed": 63013,
+      "cost_usd": 0.0075258147,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_ape_attempt_1",
+      "path": "res://assets/generated/enemies/grossista_ape/frame_01.png",
+      "type": "boss_vehicle_state",
+      "seed": 63100,
+      "cost_usd": 0.0098708577,
+      "status": "approved",
+      "notes": "best armored silhouette and readable driver at gameplay scale"
+    },
+    {
+      "id": "grossista_ape_attempt_2",
+      "type": "boss_vehicle_state",
+      "seed": 63101,
+      "cost_usd": 0.0100955,
+      "status": "rejected",
+      "reason": "insufficient armor transformation"
+    },
+    {
+      "id": "grossista_ape_attempt_3",
+      "type": "boss_vehicle_state",
+      "seed": 63103,
+      "cost_usd": 0.010182,
+      "status": "rejected",
+      "reason": "too close to the phase one vehicle"
+    },
+    {
+      "id": "grossista_ape_rev",
+      "path": "res://assets/generated/enemies/grossista_ape/frame_02.png",
+      "type": "boss_vehicle_state",
+      "seed": 63104,
+      "cost_usd": 0.0149302,
+      "status": "approved"
+    },
+    {
+      "id": "grossista_ape_charge",
+      "path": "res://assets/generated/enemies/grossista_ape/frame_03.png",
+      "type": "boss_vehicle_state",
+      "seed": 63105,
+      "cost_usd": 0.0097849,
+      "status": "approved"
+    },
+    {
+      "id": "nico_idle",
+      "path": "res://assets/generated/players/nico_idle_east.png",
+      "type": "character",
+      "seed": 64130,
+      "cost_usd": 0.0064329,
+      "status": "approved"
+    },
+    {
+      "id": "nico_idle_attempt_2",
+      "path": "res://assets/generated/players/nico_idle_east_v2.png",
+      "type": "character",
+      "seed": 64133,
+      "cost_usd": 0.0073188,
+      "status": "rejected",
+      "reason": "silhouette too tall and narrow at gameplay scale"
+    },
+    {
+      "id": "hackerino_idle",
+      "path": "res://assets/generated/players/hackerino_idle_east.png",
+      "type": "character",
+      "seed": 64131,
+      "cost_usd": 0.0074476,
+      "status": "approved"
+    },
+    {
+      "id": "andonio_idle",
+      "path": "res://assets/generated/players/andonio_idle_east.png",
+      "type": "character",
+      "seed": 64132,
+      "cost_usd": 0.0068533,
+      "status": "approved"
+    },
+    {
+      "id": "roster_rotation_attempts",
+      "type": "character_rotation",
+      "status": "rejected",
+      "cost_usd": 0,
+      "reason": "rotation endpoint returned 429 after subscription expiry; REST Pixflux fallback used for publishable static sprites"
+    },
+    {
+      "id": "nico_pulse",
+      "path": "res://assets/generated/vfx/nico_pulse.png",
+      "type": "vfx",
+      "seed": 73124,
+      "status": "approved"
+    },
+    {
+      "id": "hackerino_pixel",
+      "path": "res://assets/generated/vfx/hackerino_pixel.png",
+      "type": "vfx",
+      "seed": 73122,
+      "status": "approved"
+    },
+    {
+      "id": "andonio_wave",
+      "path": "res://assets/generated/vfx/andonio_wave.png",
+      "type": "vfx",
+      "seed": 73123,
+      "status": "approved"
+    },
+    {
+      "id": "playable_roster_animation_batch",
+      "path": "res://assets/generated/players",
+      "type": "animation_batch",
+      "generator": "PixelLab animate-with-text-v3",
+      "status": "approved",
+      "cost_usd": 0.633467378,
+      "notes": "21 state animations; API returns the source frame plus the requested generated frames",
+      "animations": [
+        {"id": "nico_idle", "seed": 74120, "frames": 4, "job_id": "888e7608-4881-4a50-ac09-143b9099e704"},
+        {"id": "nico_run", "seed": 74121, "frames": 8, "job_id": "12a26e55-8b9c-4fa1-adfb-222ed1d7dbb1"},
+        {"id": "nico_shoot", "seed": 74122, "frames": 6, "job_id": "16e84136-5506-4a19-ae2b-d8e544cbcf1c"},
+        {"id": "nico_jump", "seed": 74123, "frames": 6, "job_id": "d1695283-1ad3-42ce-9419-c671163a3ed6"},
+        {"id": "nico_hurt", "seed": 74124, "frames": 4, "job_id": "656e903c-2afe-4c00-93cf-30c7083676e5"},
+        {"id": "nico_ko", "seed": 74125, "frames": 6, "job_id": "0e2c2d14-534f-402e-bebe-90432c52e5e0"},
+        {"id": "nico_special", "seed": 74126, "frames": 6, "job_id": "9435d41c-e2bb-4062-ab8f-97458ae4df7a"},
+        {"id": "hackerino_idle", "seed": 74220, "frames": 4, "job_id": "6c7dd478-8278-4035-8ee7-9309b9224592"},
+        {"id": "hackerino_run", "seed": 74221, "frames": 8, "job_id": "42163704-8ba2-4474-9349-a189f7c8eabc"},
+        {"id": "hackerino_shoot", "seed": 74222, "frames": 6, "job_id": "2bfa4467-313c-4e6f-9916-a0669b038163"},
+        {"id": "hackerino_jump", "seed": 74223, "frames": 6, "job_id": "a7a1adcf-f1c8-405d-83a6-b09faca7440f"},
+        {"id": "hackerino_hurt", "seed": 74224, "frames": 4, "job_id": "80143097-9ddb-442e-999a-66e1dbc727b2"},
+        {"id": "hackerino_ko", "seed": 74225, "frames": 6, "job_id": "c011b528-0fa1-4aec-8d0d-0cb163f91773"},
+        {"id": "hackerino_special", "seed": 74226, "frames": 6, "job_id": "f520b094-5293-48e2-b5f5-032046c8edd1"},
+        {"id": "andonio_idle", "seed": 74320, "frames": 4, "job_id": "047fa7a7-51fb-40f9-bb0c-552e460e72e2"},
+        {"id": "andonio_run", "seed": 74321, "frames": 8, "job_id": "0fb6dd58-4bce-4338-81c4-ba6c232a059b"},
+        {"id": "andonio_shoot", "seed": 74322, "frames": 6, "job_id": "4f05ef86-e9be-4b74-9719-3cf7fd903273"},
+        {"id": "andonio_jump", "seed": 74323, "frames": 6, "job_id": "fe79866f-2585-4d9c-bbb8-c14642e6de8d"},
+        {"id": "andonio_hurt", "seed": 74324, "frames": 4, "job_id": "4cdaeec8-a544-4ab5-9061-65e03ca5a68c"},
+        {"id": "andonio_ko", "seed": 74325, "frames": 6, "job_id": "7313c020-9526-4bdc-90c7-2eb497198756"},
+        {"id": "andonio_special", "seed": 74326, "frames": 6, "job_id": "e8285b06-fda3-49f2-ba97-2c56382c3cf5"}
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ signal player_joined
 signal failed(message: String)
 signal host_left
 
-const PROTOCOL_VERSION := 1
+const PROTOCOL_VERSION := 3
 const DEFAULT_SERVER := "wss://operazione-degrado-server.onrender.com/ws"
 var socket := WebSocketPeer.new()
 var status := WebSocketPeer.STATE_CLOSED
@@ -23,21 +23,22 @@ func _ready() -> void:
 	server_url = _server_from_query()
 	set_process(false)
 
-func create_room() -> void:
-	_open({"v": PROTOCOL_VERSION, "type": "create_room", "name": "Gina"})
+func create_room(character_id := "gina") -> void:
+	_open({"v": PROTOCOL_VERSION, "type": "create_room", "characterId": character_id})
 
-func join_room(code: String) -> void:
-	_open({"v": PROTOCOL_VERSION, "type": "join_room", "code": code, "name": "Gina"})
+func join_room(code: String, character_id := "gina") -> void:
+	_open({"v": PROTOCOL_VERSION, "type": "join_room", "code": code, "characterId": character_id})
 
-func send_input(left: bool, right: bool, jump: bool, shoot: bool, aim: Vector2) -> void:
+func send_input(left: bool, right: bool, jump: bool, shoot: bool, special: bool, aim: Vector2) -> int:
 	if status != WebSocketPeer.STATE_OPEN:
-		return
+		return 0
 	sequence += 1
 	_send({
 		"v": PROTOCOL_VERSION, "type": "input", "seq": sequence,
-		"left": left, "right": right, "jump": jump, "shoot": shoot,
+		"left": left, "right": right, "jump": jump, "shoot": shoot, "special": special,
 		"aimX": aim.x, "aimY": aim.y
 	})
+	return sequence
 
 func close() -> void:
 	reconnect_attempts = 3
