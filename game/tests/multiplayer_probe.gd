@@ -6,7 +6,7 @@ const TIMEOUT_SECONDS := 12.0
 var role := ""
 var room_file := ""
 var result_file := ""
-var client: NetworkClient
+var client: Node
 var room_code := ""
 var player_id := ""
 var joined_as_host := false
