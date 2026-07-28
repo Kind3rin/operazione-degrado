@@ -3,7 +3,7 @@ import websocket from "@fastify/websocket";
 import Fastify from "fastify";
 import type { WebSocket } from "ws";
 import { TICK_RATE, SNAPSHOT_RATE } from "./game.js";
-import { parseMessage } from "./protocol.js";
+import { parseMessage, PROTOCOL_VERSION } from "./protocol.js";
 import { RoomManager, send, type Room } from "./rooms.js";
 
 export function buildApp() {
@@ -23,22 +23,22 @@ export function buildApp() {
 
       socket.on("message", (buffer) => {
         const msg = parseMessage(buffer.toString());
-        if (!msg) return send(socket, { v: 1, type: "error", code: "INVALID_MESSAGE" });
+        if (!msg) return send(socket, { v: PROTOCOL_VERSION, type: "error", code: "INVALID_MESSAGE" });
 
-        if (msg.type === "ping") return send(socket, { v: 1, type: "pong", at: msg.at });
+        if (msg.type === "ping") return send(socket, { v: PROTOCOL_VERSION, type: "pong", at: msg.at });
         if (msg.type === "create_room" && !room) {
-          const result = manager.create(socket as WebSocket, msg.name);
+          const result = manager.create(socket as WebSocket, msg.name, msg.characterId);
           room = result.room;
           peerId = result.peer.id;
-          return send(socket, { v: 1, type: "room_created", code: room.code, playerId: peerId });
+          return send(socket, { v: PROTOCOL_VERSION, type: "room_created", code: room.code, playerId: peerId });
         }
         if (msg.type === "join_room" && !room) {
-          const result = manager.join(msg.code, socket as WebSocket, msg.name);
-          if (!result) return send(socket, { v: 1, type: "error", code: "ROOM_UNAVAILABLE" });
+          const result = manager.join(msg.code, socket as WebSocket, msg.name, msg.characterId);
+          if (!result) return send(socket, { v: PROTOCOL_VERSION, type: "error", code: "ROOM_UNAVAILABLE" });
           room = result.room;
           peerId = result.peer.id;
-          broadcast(room, { v: 1, type: "event", event: "player_joined", playerId: peerId });
-          return send(socket, { v: 1, type: "room_joined", code: room.code, playerId: peerId });
+          broadcast(room, { v: PROTOCOL_VERSION, type: "event", event: "player_joined", playerId: peerId });
+          return send(socket, { v: PROTOCOL_VERSION, type: "room_joined", code: room.code, playerId: peerId });
         }
         if (msg.type === "input" && room && peerId) manager.input(room, peerId, msg);
       });
