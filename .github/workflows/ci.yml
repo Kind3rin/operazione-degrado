@@ -36,6 +36,7 @@ jobs:
           use-dotnet: false
           include-templates: true
       - run: godot --headless --path game --editor --quit
+      - run: godot --headless --path game --script res://tests/prediction_probe.gd
       - run: mkdir -p build/web build/windows
       - run: godot --headless --path game --export-release Web ../build/web/index.html
       - run: godot --headless --path game --export-release "Windows Desktop" ../build/windows/OperazioneDegrado.exe
@@ -44,3 +45,46 @@ jobs:
           name: operazione-degrado-windows
           path: build/windows/
 
+  multiplayer-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+      - run: npm ci && npm run build
+        working-directory: server
+      - name: Avvia server e due client Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/operazione-degrado-e2e"
+          PORT=3107 HOST=127.0.0.1 node server/dist/index.js >"$RUNNER_TEMP/operazione-degrado-e2e/server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..50}; do
+            curl --fail --silent http://127.0.0.1:3107/health >/dev/null && break
+            sleep 0.1
+          done
+          export OPERAZIONE_DEGRADO_SERVER=ws://127.0.0.1:3107/ws
+          ROOM_FILE="$RUNNER_TEMP/operazione-degrado-e2e/room.txt"
+          HOST_RESULT="$RUNNER_TEMP/operazione-degrado-e2e/host.txt"
+          GUEST_RESULT="$RUNNER_TEMP/operazione-degrado-e2e/guest.txt"
+          godot --headless --path game --script res://tests/multiplayer_probe.gd -- \
+            --role=host --room-file="$ROOM_FILE" --result-file="$HOST_RESULT" &
+          HOST_CLIENT_PID=$!
+          for attempt in {1..100}; do
+            test -s "$ROOM_FILE" && break
+            sleep 0.1
+          done
+          godot --headless --path game --script res://tests/multiplayer_probe.gd -- \
+            --role=guest --room-file="$ROOM_FILE" --result-file="$GUEST_RESULT"
+          wait "$HOST_CLIENT_PID"
+          grep -q '^OK host ' "$HOST_RESULT"
+          grep -q '^OK guest ' "$GUEST_RESULT"

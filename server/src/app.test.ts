@@ -24,19 +24,23 @@ describe("http", () => {
     const guest = new WebSocket(`ws://127.0.0.1:${address.port}/ws`);
     await Promise.all([opened(host), opened(guest)]);
 
-    host.send(JSON.stringify({ v: 1, type: "create_room", name: "Host" }));
+    host.send(JSON.stringify({ v: 3, type: "create_room", name: "Host", characterId: "nico" }));
     const created = await nextType(host, "room_created");
-    guest.send(JSON.stringify({ v: 1, type: "join_room", code: created.code, name: "Guest" }));
+    guest.send(JSON.stringify({ v: 3, type: "join_room", code: created.code, name: "Guest", characterId: "hackerino" }));
     const joined = await nextType(guest, "room_joined");
     expect(joined.code).toBe(created.code);
 
     host.send(JSON.stringify({
-      v: 1, type: "input", seq: 1, left: false, right: true,
+      v: 3, type: "input", seq: 1, left: false, right: true,
       jump: false, shoot: true, aimX: 1, aimY: 0
     }));
     const snapshot = await nextType(host, "snapshot");
+    expect(snapshot.v).toBe(3);
     expect(snapshot.players).toHaveLength(2);
+    expect(snapshot.players.map((player: any) => player.characterId).sort()).toEqual(["hackerino", "nico"]);
     expect(snapshot.enemies).toHaveLength(6);
+    expect(snapshot.props).toHaveLength(3);
+    expect(snapshot.enemies[0]).toHaveProperty("pendingAttack");
     host.close();
     guest.close();
   });
